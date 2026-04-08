@@ -28,10 +28,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findAllByUsername(String username);
 
     @Modifying(clearAutomatically = true) // to let Spring know that it's a modifying query, not a select
-                                          // !!! the @Modifying query is applied directly on the db, it doesn't change cache
-                                          // so, if we do find(id=1), update(role=USER), find(id=1) we get role=ADMIN in both finds, cause the second find() takes the user from cach
-                                          // but cache hasn't been changed, bd has.
-                                          // (clearAutomatically = true) - clears cach before the method-call
+    // !!! the @Modifying query is applied directly on the db, it doesn't change cache
+    // so, if we do find(id=1), update(role=USER), find(id=1) we get role=ADMIN in both finds, cause the second find() takes the user from cach
+    // but cache hasn't been changed, bd has.
+    // (clearAutomatically = true) - clears cach before the method-call
     @Query("update User u set u.role = :role " +
             "where u.id in (:ids)")
     int updateRole(Role role, Long... ids);
@@ -41,7 +41,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     <T> List<T> findAllByCompanyId(Integer companyId, Class<T> clazz);
 
     @Query(value = "SELECT firstname, lastname, birth_date FROM users WHERE company_id=:companyId",
-    nativeQuery = true)
+            nativeQuery = true)
     List<IPersonalInfo> findAllByCompanyId(Integer id);
 
     // Sorted
@@ -50,4 +50,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     Page<User> findAllBy(Pageable pageable); // you can use slice instead of page, but slice doesn't have getTotalPages()
 
+    Optional<User> findByUsername(String username);
 }

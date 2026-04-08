@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS users
     firstname VARCHAR(64),
     lastname VARCHAR(64),
     role VARCHAR(32),
-    company_id INT REFERENCES company (id)
+    company_id INT REFERENCES company (id),
+    password VARCHAR(128) DEFAULT '{noop}123'
 );
 
 CREATE TABLE IF NOT EXISTS payment
