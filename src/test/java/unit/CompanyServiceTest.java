@@ -41,7 +41,7 @@ public class CompanyServiceTest {
 
        assertTrue(actualResult.isPresent());
 
-       var expectedResult = new CompanyReadDto(COMPANY_ID);
+       var expectedResult = new CompanyReadDto(COMPANY_ID, object.getName());
 
        actualResult.ifPresent(actual -> assertEquals(expectedResult, actual));
 

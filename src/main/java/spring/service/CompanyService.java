@@ -1,5 +1,6 @@
 package spring.service;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -7,24 +8,30 @@ import spring.database.repository.CompanyRepository;
 import spring.dto.CompanyReadDto;
 import spring.listener.AccessType;
 import spring.listener.Event;
+import spring.mapper.CompanyReadMapper;
 
+import java.util.List;
 import java.util.Optional;
 
-@Service
-@Transactional // the annotation is implemented through inheritance, so only the public methods will be wrapped into @Transactional
-public class CompanyService {
-    private CompanyRepository companyRepository;
-    private final ApplicationEventPublisher applicationEventPublisher;
+    @Service
+    @Transactional(readOnly = true)
+    @RequiredArgsConstructor
+    public class CompanyService {
 
-    public CompanyService(CompanyRepository companyRepository, ApplicationEventPublisher applicationEventPublisher) {
-        this.companyRepository = companyRepository;
-        this.applicationEventPublisher = applicationEventPublisher;
-    }
+        private final CompanyRepository companyRepository;
+        private final ApplicationEventPublisher applicationEventPublisher;
+        private final CompanyReadMapper companyReadMapper;
 
-    public Optional<CompanyReadDto> findById(Integer id){
-        return companyRepository.findById(id).map(entity -> {
-            applicationEventPublisher.publishEvent(new Event(entity, AccessType.READ));
-            return new CompanyReadDto(entity.getId());
-        });
+        public Optional<CompanyReadDto> findById(Integer id) {
+            return companyRepository.findById(id).map(entity -> {
+                applicationEventPublisher.publishEvent(new Event(entity, AccessType.DELETE));
+                return new CompanyReadDto(entity.getId(), null);
+            });
+        }
+
+        public List<CompanyReadDto> findAll() {
+            return companyRepository.findAll().stream()
+                    .map(companyReadMapper::map)
+                    .toList();
+        }
     }
-}

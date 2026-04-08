@@ -1,8 +1,0 @@
-2026-04-05T15:33:45.693+02:00  INFO 70111 --- [Test worker] s.d.repository.pool.ConnectionPool       : Init connection pool
-2026-04-05T15:37:02.849+02:00  INFO 70216 --- [Test worker] s.d.repository.pool.ConnectionPool       : Init connection pool
-2026-04-05T15:38:53.197+02:00  INFO 70286 --- [Test worker] s.d.repository.pool.ConnectionPool       : Init connection pool
-2026-04-05T15:39:41.394+02:00  INFO 70319 --- [Test worker] s.d.repository.pool.ConnectionPool       : Init connection pool
-2026-04-05T15:40:55.714+02:00  INFO 70347 --- [Test worker] s.d.repository.pool.ConnectionPool       : Init connection pool
-2026-04-05T15:42:39.718+02:00  INFO 70441 --- [Test worker] s.d.repository.pool.ConnectionPool       : Init connection pool
-2026-04-05T15:47:56.738+02:00  INFO 70738 --- [Test worker] s.d.repository.pool.ConnectionPool       : Init connection pool
-2026-04-05T15:55:46.274+02:00  INFO 70999 --- [Test worker] s.d.repository.pool.ConnectionPool       : Init connection pool
